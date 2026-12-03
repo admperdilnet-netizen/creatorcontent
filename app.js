@@ -73,3 +73,59 @@ downloadButton.addEventListener('click',()=>{
  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='creatorcontent-guion.txt';a.click();URL.revokeObjectURL(url);
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&'speechSynthesis'in window)window.speechSynthesis.pause()});
+const videoButton=document.getElementById('video-button');
+const coverButton=document.getElementById('cover-button');
+const videoWorkspace=document.getElementById('video-workspace');
+const videoStatus=document.getElementById('video-status');
+const sceneCanvas=document.getElementById('scene-canvas');
+const sceneCtx=sceneCanvas.getContext('2d');
+const finalVideo=document.getElementById('final-video');
+let renderedVideoUrl=null;
+function drawIllustratedScene(sceneIndex,progress=0){
+ const w=sceneCanvas.width,h=sceneCanvas.height,scene=currentEpisode.scenes[sceneIndex];
+ const grad=sceneCtx.createLinearGradient(0,0,w,h);
+ grad.addColorStop(0,['#30285f','#3c6380','#4c7c83','#534879','#35506e','#72558d'][sceneIndex%6]);
+ grad.addColorStop(1,'#e6b7c5');sceneCtx.fillStyle=grad;sceneCtx.fillRect(0,0,w,h);
+ sceneCtx.fillStyle='#ffe8a8';sceneCtx.beginPath();sceneCtx.arc(1040,145,76+Math.sin(progress*6)*5,0,Math.PI*2);sceneCtx.fill();
+ sceneCtx.fillStyle='#ffffffaa';for(let i=0;i<14;i++){sceneCtx.beginPath();sceneCtx.arc((i*137+70)%w,(i*83+40)%330,3+(i%3),0,Math.PI*2);sceneCtx.fill()}
+ sceneCtx.fillStyle='#80c7a5';sceneCtx.beginPath();sceneCtx.ellipse(640,760,850,180,0,Math.PI,Math.PI*2);sceneCtx.fill();
+ sceneCtx.textAlign='center';sceneCtx.font='150px "Apple Color Emoji","Segoe UI Emoji",sans-serif';
+ ['🐻','🐰','🐥'].forEach((emoji,i)=>sceneCtx.fillText(emoji,[390,640,890][i],540+Math.sin(progress*6+i)*9));
+ sceneCtx.fillStyle='#201b45cc';sceneCtx.beginPath();sceneCtx.roundRect(70,65,1140,135,28);sceneCtx.fill();
+ sceneCtx.fillStyle='#fff';sceneCtx.font='bold 43px Arial';sceneCtx.fillText(scene.title,640,125);
+ sceneCtx.font='25px Arial';sceneCtx.fillStyle='#fff5db';sceneCtx.fillText('Nubi · Tita · Pipo',640,170);
+ const line=scene.lines[Math.min(2,Math.floor(progress*3))];
+ sceneCtx.fillStyle='#fff';sceneCtx.font='bold 25px Arial';
+ const caption=(line[0]+': '+line[1]).slice(0,82);sceneCtx.fillText(caption,640,650);
+}
+function downloadGenerated(blob,filename){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+coverButton.addEventListener('click',()=>{
+ if(!currentEpisode)return;
+ videoWorkspace.hidden=false;drawIllustratedScene(0,0);
+ sceneCanvas.toBlob(blob=>{if(blob)downloadGenerated(blob,'creatorcontent-portada.png')},'image/png');
+ videoStatus.textContent='Portada PNG lista';
+});
+videoButton.addEventListener('click',async()=>{
+ if(!currentEpisode)return;
+ videoWorkspace.hidden=false;finalVideo.hidden=true;
+ if(!sceneCanvas.captureStream||!window.MediaRecorder){videoStatus.textContent='Tu navegador no admite exportación WebM. Actualiza Chrome o Edge.';return}
+ videoButton.disabled=true;videoStatus.textContent='Preparando video…';
+ const stream=sceneCanvas.captureStream(24);
+ let mime='video/webm;codecs=vp9';if(!MediaRecorder.isTypeSupported(mime))mime='video/webm';
+ let recorder;
+ try{recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:2200000})}
+ catch(error){stream.getTracks().forEach(t=>t.stop());videoStatus.textContent='No se pudo iniciar la exportación.';videoButton.disabled=false;return}
+ const chunks=[];recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+ const finished=new Promise(resolve=>{recorder.onstop=()=>resolve(new Blob(chunks,{type:recorder.mimeType||'video/webm'}))});
+ recorder.start();
+ for(let i=0;i<currentEpisode.scenes.length;i++){
+  videoStatus.textContent='Creando escena '+(i+1)+' de '+currentEpisode.scenes.length;
+  const start=performance.now();
+  await new Promise(resolve=>{function tick(now){const p=Math.min(1,(now-start)/2400);drawIllustratedScene(i,p);if(p<1)requestAnimationFrame(tick);else resolve()}requestAnimationFrame(tick)});
+ }
+ recorder.stop();const blob=await finished;stream.getTracks().forEach(t=>t.stop());
+ if(renderedVideoUrl)URL.revokeObjectURL(renderedVideoUrl);
+ renderedVideoUrl=URL.createObjectURL(blob);finalVideo.src=renderedVideoUrl;finalVideo.hidden=false;
+ downloadGenerated(blob,'creatorcontent-episodio.webm');
+ videoStatus.textContent='¡Video creado y descargado!';videoButton.disabled=false;
+});
