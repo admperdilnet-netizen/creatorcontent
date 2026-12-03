@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10152b">
+  <meta name="description" content="CreatorContent: crea cuentos y episodios infantiles para tu canal.">
+  <title>CreatorContent — Estudio infantil</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="CreatorContent inicio"><span class="brand-mark">✦</span><span>Creator<span>Content</span></span></a>
+      <div class="workspace-label">ESTUDIO CREATIVO</div>
+      <nav>
+        <a class="nav-item active" href="#studio"><span>▦</span> Crear episodio</a>
+        <a class="nav-item" href="#characters"><span>♡</span> Personajes</a>
+        <a class="nav-item" href="#library"><span>▤</span> Mi biblioteca</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="plan-card"><span class="plan-icon">✧</span><div><b>CreatorContent</b><small>Versión inicial gratuita</small></div></div>
+        <p>Hecho para crear historias llenas de imaginación.</p>
+      </div>
+    </aside>
+
+    <main class="main-content" id="studio">
+      <header class="topbar"><div><span class="eyebrow">TU ESTUDIO DE CREACIÓN</span><h1>¡Vamos a crear algo mágico!</h1><p>Convierte una idea sencilla en un episodio infantil.</p></div><div class="avatar">CC</div></header>
+
+      <section class="welcome-banner">
+        <div class="banner-copy"><span class="banner-tag">CREA · IMAGINA · COMPARTE</span><h2>Pequeñas historias,<br><em>grandes aventuras.</em></h2><p>Prepara cuentos para niños de 2 a 4 años con Nubi, Tita y Pipo.</p></div>
+        <div class="banner-art" aria-hidden="true"><span class="star star-one">✦</span><span class="moon">☾</span><span class="cloud cloud-one">☁</span><span class="cloud cloud-two">☁</span><div class="character c1">🐻</div><div class="character c2">🐰</div><div class="character c3">🐥</div><span class="hill"></span></div>
+      </section>
+
+      <section class="creator-grid">
+        <div class="panel form-panel">
+          <div class="section-heading"><div><span class="eyebrow">PASO 1</span><h2>Diseña tu episodio</h2></div><span class="sparkle">✧</span></div>
+          <form id="episode-form">
+            <label for="idea">¿De qué tratará la historia?</label>
+            <textarea id="idea" rows="3" placeholder="Ej. Nubi, Tita y Pipo descubren cómo crecen las flores..." required></textarea>
+            <div class="field-row">
+              <div class="field"><label for="duration">Duración aproximada</label><select id="duration"><option value="1">1 minuto</option><option value="3" selected>3 minutos</option><option value="5">5 minutos</option></select></div>
+              <div class="field"><label for="lesson">Enseñanza</label><select id="lesson"><option value="amistad">Amistad</option><option value="colores">Colores y formas</option><option value="numeros">Números</option><option value="naturaleza">Naturaleza</option><option value="emociones">Emociones</option><option value="compartir">Compartir</option></select></div>
+            </div>
+            <div class="field"><label for="tone">Estilo del episodio</label><select id="tone"><option value="aventura">Aventura divertida</option><option value="calmado">Dulce y tranquilo</option><option value="musical">Musical y alegre</option></select></div>
+            <button class="primary-button" type="submit"><span>✦</span> Crear episodio <span class="button-arrow">→</span></button>
+            <p class="form-note">La versión inicial crea el guion y la narración desde tu navegador.</p>
+          </form>
+        </div>
+
+        <div class="panel characters-panel" id="characters">
+          <div class="section-heading"><div><span class="eyebrow">TUS ESTRELLAS</span><h2>Personajes principales</h2></div></div>
+          <div class="character-row"><div class="character-icon bear">🐻</div><div><b>Nubi</b><small>Curioso y valiente</small></div><span class="character-dot"></span></div>
+          <div class="character-row"><div class="character-icon bunny">🐰</div><div><b>Tita</b><small>Creativa y cariñosa</small></div><span class="character-dot"></span></div>
+          <div class="character-row"><div class="character-icon chick">🐥</div><div><b>Pipo</b><small>Juguetón y alegre</small></div><span class="character-dot"></span></div>
+          <div class="tip-box"><span>💡</span><p><b>Consejo creativo</b><br>Usa ideas sencillas, frases cortas y situaciones cotidianas para esta edad.</p></div>
+        </div>
+      </section>
+
+      <section class="panel output-panel" id="library">
+        <div class="section-heading output-heading"><div><span class="eyebrow">PASO 2</span><h2>Tu episodio</h2><p id="output-subtitle">Aquí aparecerá tu historia cuando pulses “Crear episodio”.</p></div><div class="output-actions" id="output-actions" hidden><button class="secondary-button" id="read-button">▶ Escuchar</button><button class="secondary-button" id="download-button">↓ Descargar guion</button></div></div>
+        <div id="empty-state" class="empty-state"><div class="empty-icon">✧</div><b>Tu próxima aventura comienza aquí</b><span>Escribe una idea y crea tu primer episodio.</span></div>
+        <div id="episode-result" hidden></div>
+      </section>
+      <footer>CreatorContent <span>•</span> Un espacio para imaginar en grande.</footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
