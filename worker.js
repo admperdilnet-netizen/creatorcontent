@@ -108,14 +108,7 @@ export default {
     if (origin && origin !== ALLOWED_ORIGIN) return reply({ error: "Origen no autorizado." }, 403);
     const url = new URL(request.url);
     if (request.method === "GET" && url.pathname === "/health") {
-      return reply({
-        ok: true,
-        providers: {
-          cloudflare: Boolean(env.AI),
-          groq: Boolean(env.GROQ_API_KEY),
-          gemini: Boolean(env.GEMINI_API_KEY)
-        }
-      });
+      return reply({ ok: true, ai: Boolean(env.AI), model: "@cf/openai/gpt-oss-20b" });
     }
     if (request.method !== "POST" || url.pathname !== "/generate") return reply({ error: "Ruta no encontrada." }, 404);
     if (!env.APP_ACCESS_TOKEN) return reply({ error: "El administrador aún no ha configurado el acceso seguro del Worker." }, 503);
