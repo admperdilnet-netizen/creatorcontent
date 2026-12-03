@@ -29,7 +29,7 @@
 
 <div><label for="access-token">Código de acceso privado</label><input id="access-token" type="password" autocomplete="off" placeholder="Tu código privado"></div>
 </div>
-<p class="provider-note">La dirección y el código se guardan solo en este navegador. Las claves secretas de los proveedores nunca deben pegarse aquí ni publicarse en GitHub.</p>
+<p class="provider-note">La dirección y el código de acceso se guardan solo en este navegador. No compartas el código privado.</p>
 <button class="secondary" id="test-connection" type="button">Probar conexión</button>
 <div class="status" id="connection-status" role="status" aria-live="polite"></div>
 </details>
@@ -40,7 +40,7 @@
 <div id="scenes"></div><div class="extra" id="publish"></div>
 <div class="actions"><button class="secondary" id="copy" type="button">Copiar contenido</button><button class="secondary" id="download" type="button">Descargar guion</button></div>
 </section>
-<footer>CreatorContent · Motores IA conectados mediante servidor seguro</footer>
+<footer>CreatorContent AI · Un solo motor de IA</footer>
 </main>
 <script>
 (()=>{
@@ -49,7 +49,6 @@ let latest='';
 const clean=s=>s.trim().replace(/\s+/g,' ');
 const savedUrl=localStorage.getItem('cc_worker_url')||'';
 $('api-url').value=savedUrl;
-$('provider').value=localStorage.getItem('cc_provider')||'auto';
 $('access-token').value=localStorage.getItem('cc_access_token')||'';
 function config(){const base=$('api-url').value.trim().replace(/\/+$/,'');const token=$('access-token').value.trim();if(!base||!token)throw new Error('Abre Configuración de conexión IA y coloca la dirección del Worker y tu código privado.');return {base,token};}
 async function request(path,options={}){const {base,token}=config();const response=await fetch(base+path,{...options,headers:{...(options.headers||{}),'Authorization':'Bearer '+token,'Content-Type':'application/json'}});let data={};try{data=await response.json()}catch{}if(!response.ok)throw new Error(data.error||'Error de conexión ('+response.status+'). '+(data.details||[]).join(' | '));return data;}
