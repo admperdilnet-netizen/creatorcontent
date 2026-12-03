@@ -58,9 +58,9 @@
       </section>
 
       <section class="panel output-panel" id="library">
-        <div class="section-heading output-heading"><div><span class="eyebrow">PASO 2</span><h2>Tu episodio</h2><p id="output-subtitle">Aquí aparecerá tu historia cuando pulses “Crear episodio”.</p></div><div class="output-actions" id="output-actions" hidden><button class="secondary-button" id="read-button">▶ Escuchar</button><button class="secondary-button" id="download-button">↓ Descargar guion</button></div></div>
+        <div class="section-heading output-heading"><div><span class="eyebrow">PASO 2</span><h2>Tu episodio</h2><p id="output-subtitle">Aquí aparecerá tu historia cuando pulses “Crear episodio”.</p></div><div class="output-actions" id="output-actions" hidden><button class="secondary-button" id="read-button">▶ Escuchar</button><button class="secondary-button" id="download-button">↓ Guion</button><button class="secondary-button" id="video-button">▶ Crear video gratis</button><button class="secondary-button" id="cover-button">▣ Portada PNG</button></div></div>
         <div id="empty-state" class="empty-state"><div class="empty-icon">✧</div><b>Tu próxima aventura comienza aquí</b><span>Escribe una idea y crea tu primer episodio.</span></div>
-        <div id="episode-result" hidden></div>
+        <div id="episode-result" hidden></div><div id="video-workspace" class="video-workspace" hidden><div class="video-heading"><b>Tu video animado</b><span id="video-status">Listo para crear</span></div><canvas id="scene-canvas" width="1280" height="720"></canvas><video id="final-video" controls playsinline hidden></video><p class="video-note">Se procesa en tu dispositivo. No se envía a servidores externos.</p></div>
       </section>
       <footer>CreatorContent <span>•</span> Un espacio para imaginar en grande.</footer>
     </main>
