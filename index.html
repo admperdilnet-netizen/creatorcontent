@@ -3,25 +3,36 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#11162d">
-<title>CreatorContent — Crea contenido</title>
+<title>CreatorContent — Crea contenido con IA</title>
 <style>
-:root{color-scheme:light;--ink:#171b34;--muted:#737991;--line:#e8e9f1;--purple:#6d5ce7}*{box-sizing:border-box}body{margin:0;background:#f5f6fb;color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}.wrap{max-width:920px;margin:auto;padding:28px 18px}.brand{font-weight:800;font-size:20px;color:#fff;background:#11162d;padding:18px 22px;border-radius:16px}.brand span{color:#aaa0ff}.intro{padding:28px 4px 18px}.intro h1{font-size:clamp(25px,5vw,36px);margin:0 0 8px}.intro p{color:var(--muted);margin:0}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin:16px 0;box-shadow:0 8px 28px #25264a08}label{display:block;font-weight:700;font-size:13px;margin:0 0 8px}textarea,select{width:100%;border:1px solid #dfe1eb;border-radius:10px;padding:13px;font:inherit;color:var(--ink);background:#fff}textarea{min-height:110px;resize:vertical}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}.primary,.secondary{border:0;border-radius:10px;padding:14px 18px;font-weight:750;font-size:14px;cursor:pointer}.primary{width:100%;margin-top:18px;background:var(--purple);color:white}.primary:disabled{opacity:.65;cursor:wait}.secondary{background:#f0eeff;color:#5143bd}.hint{font-size:12px;color:var(--muted);margin:10px 0 0}.status{margin-top:12px;font-size:13px;color:#5143bd;min-height:18px}.result[hidden]{display:none}.result h2{font-size:24px;margin:0 0 8px}.meta{color:var(--muted);font-size:13px;margin-bottom:20px}.scene{border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}.scene h3{margin:0 0 8px;font-size:16px}.scene p{line-height:1.6;margin:8px 0}.scene small{color:#756bc0;font-weight:750;text-transform:uppercase;letter-spacing:.05em}.extra{background:#f8f7ff;border-radius:12px;padding:16px;margin-top:16px;line-height:1.6}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}footer{text-align:center;color:#969bad;font-size:12px;padding:20px}@media(max-width:560px){.wrap{padding:14px}.panel{padding:16px}.fields{grid-template-columns:1fr}.intro{padding-top:22px}}
+:root{color-scheme:light;--ink:#171b34;--muted:#737991;--line:#e8e9f1;--purple:#6d5ce7}*{box-sizing:border-box}body{margin:0;background:#f5f6fb;color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}.wrap{max-width:920px;margin:auto;padding:28px 18px}.brand{font-weight:800;font-size:20px;color:#fff;background:#11162d;padding:18px 22px;border-radius:16px}.brand span{color:#aaa0ff}.intro{padding:28px 4px 18px}.intro h1{font-size:clamp(25px,5vw,36px);margin:0 0 8px}.intro p{color:var(--muted);margin:0}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin:16px 0;box-shadow:0 8px 28px #25264a08}label{display:block;font-weight:700;font-size:13px;margin:0 0 8px}textarea,input,select{width:100%;border:1px solid #dfe1eb;border-radius:10px;padding:13px;font:inherit;color:var(--ink);background:#fff}textarea{min-height:110px;resize:vertical}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}.primary,.secondary{border:0;border-radius:10px;padding:14px 18px;font-weight:750;font-size:14px;cursor:pointer}.primary{width:100%;margin-top:18px;background:var(--purple);color:white}.primary:disabled{opacity:.65;cursor:wait}.secondary{background:#f0eeff;color:#5143bd}.hint{font-size:12px;color:var(--muted);margin:10px 0 0}.status{margin-top:12px;font-size:13px;color:#5143bd;min-height:18px}.result[hidden]{display:none}.result h2{font-size:24px;margin:0 0 8px}.meta{color:var(--muted);font-size:13px;margin-bottom:20px}.scene{border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}.scene h3{margin:0 0 8px;font-size:16px}.scene p{line-height:1.6;margin:8px 0}.scene small{color:#756bc0;font-weight:750;text-transform:uppercase;letter-spacing:.05em}.extra{background:#f8f7ff;border-radius:12px;padding:16px;margin-top:16px;line-height:1.6}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.setup{font-size:13px;color:var(--muted);margin-top:12px}.setup summary{cursor:pointer;color:#5143bd;font-weight:700}.setup-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.setup-grid .wide{grid-column:1/-1}.provider-note{font-size:12px;color:var(--muted);line-height:1.5;margin:10px 0 0}footer{text-align:center;color:#969bad;font-size:12px;padding:20px}@media(max-width:560px){.wrap{padding:14px}.panel{padding:16px}.fields,.setup-grid{grid-template-columns:1fr}.setup-grid .wide{grid-column:auto}.intro{padding-top:22px}}
 </style>
 </head>
 <body><main class="wrap">
 <div class="brand">✦ Creator<span>Content</span></div>
-<header class="intro"><h1>Crea contenido sin complicarte</h1><p>Escribe una idea y obtén un borrador de guion, escenas y texto para publicar.</p></header>
+<header class="intro"><h1>Crea contenido original con IA</h1><p>Escribe una idea y recibe un guion completo, escenas, narración y texto listo para publicar.</p></header>
 <section class="panel">
 <form id="creator-form">
 <label for="idea">¿Sobre qué quieres crear contenido?</label>
-<textarea id="idea" placeholder="Ejemplo: 5 consejos para ahorrar dinero cada mes" required></textarea>
+<textarea id="idea" placeholder="Ejemplo: Una historia de aventura en una isla misteriosa" required maxlength="3000"></textarea>
 <div class="fields">
-<div><label for="kind">Formato</label><select id="kind"><option value="video">Video</option><option value="short">Short / Reel / TikTok</option><option value="story">Historia</option><option value="promo">Promoción</option></select></div>
-<div><label for="duration">Duración</label><select id="duration"><option value="30">30 segundos</option><option value="60" selected>1 minuto</option><option value="180">3 minutos</option></select></div>
+<div><label for="kind">Formato</label><select id="kind"><option value="Video para YouTube">Video para YouTube</option><option value="Short, Reel o TikTok">Short / Reel / TikTok</option><option value="Historia narrada">Historia narrada</option><option value="Contenido educativo">Contenido educativo</option><option value="Curiosidades y datos">Curiosidades y datos</option><option value="Promoción">Promoción</option><option value="Motivación">Motivación</option><option value="Podcast">Podcast</option></select></div>
+<div><label for="duration">Duración</label><select id="duration"><option value="30">30 segundos</option><option value="60" selected>1 minuto</option><option value="180">3 minutos</option><option value="300">5 minutos</option></select></div>
 </div>
-<button class="primary" id="create" type="submit">✦ Crear contenido</button>
-<p class="hint">Solo necesitas escribir el tema y elegir el formato. No hay más ajustes.</p>
+<button class="primary" id="create" type="submit">✦ Crear contenido con IA</button>
+<p class="hint">Usa los motores IA conectados. Si uno alcanza su límite, el modo automático intenta el siguiente.</p>
 <div class="status" id="status" role="status" aria-live="polite"></div>
+<details class="setup">
+<summary>Configuración de conexión IA</summary>
+<div class="setup-grid">
+<div class="wide"><label for="api-url">Dirección del motor (Cloudflare Worker)</label><input id="api-url" type="url" placeholder="https://creatorcontent-ai.tu-cuenta.workers.dev"></div>
+<div><label for="provider">Motor preferido</label><select id="provider"><option value="auto">Automático (los tres)</option><option value="cloudflare">Cloudflare Workers AI</option><option value="groq">Groq</option><option value="gemini">Google Gemini</option></select></div>
+<div><label for="access-token">Código de acceso privado</label><input id="access-token" type="password" autocomplete="off" placeholder="Tu código privado"></div>
+</div>
+<p class="provider-note">La dirección y el código se guardan solo en este navegador. Las claves secretas de los proveedores nunca deben pegarse aquí ni publicarse en GitHub.</p>
+<button class="secondary" id="test-connection" type="button">Probar conexión</button>
+<div class="status" id="connection-status" role="status" aria-live="polite"></div>
+</details>
 </form>
 </section>
 <section class="panel result" id="result" hidden aria-live="polite">
@@ -29,69 +40,49 @@
 <div id="scenes"></div><div class="extra" id="publish"></div>
 <div class="actions"><button class="secondary" id="copy" type="button">Copiar contenido</button><button class="secondary" id="download" type="button">Descargar guion</button></div>
 </section>
-<footer>CreatorContent · Herramienta gratuita de creación</footer>
+<footer>CreatorContent · Motores IA conectados mediante servidor seguro</footer>
 </main>
 <script>
 (()=>{
 const $=id=>document.getElementById(id),form=$('creator-form'),button=$('create'),status=$('status'),result=$('result');
 let latest='';
 const clean=s=>s.trim().replace(/\s+/g,' ');
-function make(topic,kind,duration){
- const title=topic.charAt(0).toLocaleUpperCase('es')+topic.slice(1);
- const short=kind==='short',story=kind==='story',promo=kind==='promo';
- let beats;
- if(story) beats=[
- ['Inicio','Todo comienza con '+topic+'. Presenta al protagonista, el lugar y qué desea conseguir.'],
- ['Problema','Algo inesperado cambia la situación. Explica qué obstáculo aparece y por qué importa.'],
- ['Decisión','El protagonista busca una solución. Muestra el intento, el aprendizaje y el momento decisivo.'],
- ['Final','Cierra la historia con un desenlace claro y una idea que el público pueda recordar.']
- ];
- else if(promo) beats=[
- ['Atención','¿Necesitas algo relacionado con '+topic+'? En este contenido vamos directo a lo que puede ayudarte.'],
- ['Necesidad','Explica qué problema, deseo o necesidad tiene tu público y por qué merece atención.'],
- ['Propuesta','Presenta '+topic+' con sus características reales. Añade un ejemplo concreto y evita prometer resultados que no puedas demostrar.'],
- ['Invitación','Si quieres conocer más, deja tu pregunta o contacta por el medio indicado.']
- ];
- else beats=[
- ['Gancho','¿Qué debes saber sobre '+topic+'? Quédate, porque vamos a explicarlo de forma sencilla y directa.'],
- ['Idea principal','Primero, entiende qué significa '+topic+' y por qué puede ser importante en la vida diaria. Usa palabras claras y ve al punto.'],
- ['Desarrollo','Explica tres puntos clave sobre '+topic+'. Para cada uno, añade un ejemplo práctico, una explicación breve y un consejo útil.'],
- ['Cierre','Recapitula lo más importante sobre '+topic+'. Invita a comentar una experiencia, guardar el video y compartirlo.']
- ];
- if(short) beats=[beats[0],beats[1],beats[3]||beats[2]];
- const seconds=Math.max(5,Math.round(Number(duration)/beats.length));
- const scenes=beats.map((b,i)=>({name:b[0],text:b[1],visual:['Abre con el título en pantalla y una imagen relacionada con el tema.','Muestra una escena o imagen que ayude a entender la idea.','Añade palabras clave y un ejemplo visual sencillo.','Cierra con un resumen en pantalla y una invitación a participar.'][i]}));
- const desc='En este contenido hablamos de '+topic+'. Una explicación clara, directa y pensada para '+(short?'captar la atención rápidamente.':'aportar ideas útiles al público.') ;
- const tags=topic.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean).slice(0,3).map(x=>'#'+x).join(' ');
- return {title,kind,duration,scenes,desc,tags};
-}
-function render(data){
+const savedUrl=localStorage.getItem('cc_worker_url')||'';
+$('api-url').value=savedUrl;
+$('provider').value=localStorage.getItem('cc_provider')||'auto';
+$('access-token').value=localStorage.getItem('cc_access_token')||'';
+function config(){const base=$('api-url').value.trim().replace(/\/+$/,'');const token=$('access-token').value.trim();if(!base||!token)throw new Error('Abre Configuración de conexión IA y coloca la dirección del Worker y tu código privado.');return {base,token};}
+async function request(path,options={}){const {base,token}=config();const response=await fetch(base+path,{...options,headers:{...(options.headers||{}),'Authorization':'Bearer '+token,'Content-Type':'application/json'}});let data={};try{data=await response.json()}catch{}if(!response.ok)throw new Error(data.error||'Error de conexión ('+response.status+'). '+(data.details||[]).join(' | '));return data;}
+$('api-url').addEventListener('change',()=>localStorage.setItem('cc_worker_url',$('api-url').value.trim()));
+$('provider').addEventListener('change',()=>localStorage.setItem('cc_provider',$('provider').value));
+$('access-token').addEventListener('change',()=>localStorage.setItem('cc_access_token',$('access-token').value));
+$('test-connection').addEventListener('click',async()=>{const s=$('connection-status');s.textContent='Comprobando…';try{const d=await request('/health',{method:'GET'});s.textContent='Conectado. Cloudflare: '+(d.providers.cloudflare?'listo':'no')+' · Groq: '+(d.providers.groq?'listo':'sin clave')+' · Gemini: '+(d.providers.gemini?'listo':'sin clave');}catch(e){s.textContent=e.message;}});
+function render(data,provider,kind,duration){
  $('result-title').textContent=data.title;
- $('meta').textContent=(data.kind==='short'?'Short / Reel / TikTok':data.kind==='story'?'Historia':data.kind==='promo'?'Promoción':'Video')+' · '+data.duration+' segundos';
+ $('meta').textContent=kind+' · '+duration+' segundos · Motor: '+provider;
  $('scenes').replaceChildren();
  data.scenes.forEach((s,i)=>{
  const card=document.createElement('article');card.className='scene';
  const small=document.createElement('small');small.textContent='Escena '+(i+1);
  const h=document.createElement('h3');h.textContent=s.name;
- const p=document.createElement('p');p.textContent=s.text;
+ const p=document.createElement('p');p.textContent=s.narration;
  const v=document.createElement('p');v.textContent='Visual: '+s.visual;
- card.append(small,h,p,v);$('scenes').append(card);
+ const t=document.createElement('p');t.textContent='Texto en pantalla: '+(s.on_screen_text||'');
+ card.append(small,h,p,v,t);$('scenes').append(card);
  });
- $('publish').textContent='Texto para publicar: '+data.desc+' '+data.tags;
- latest=data.title+'\n'+data.scenes.map((s,i)=>'ESCENA '+(i+1)+' — '+s.name+'\n'+s.text+'\n'+s.visual).join('\n\n')+'\n\n'+$('publish').textContent;
+ $('publish').textContent='Descripción: '+data.description+'\n\nEtiquetas: '+(data.hashtags||[]).join(' ');
+ latest=data.title+'\n\n'+data.scenes.map((s,i)=>'ESCENA '+(i+1)+' — '+s.name+'\nNARRACIÓN: '+s.narration+'\nVISUAL: '+s.visual+'\nTEXTO EN PANTALLA: '+(s.on_screen_text||'')).join('\n\n')+'\n\n'+$('publish').textContent;
  result.hidden=false;
 }
-form.addEventListener('submit',e=>{
- e.preventDefault();
- const topic=clean($('idea').value);
- if(!topic){status.textContent='Escribe un tema para comenzar.';$('idea').focus();return;}
+form.addEventListener('submit',async e=>{
+ e.preventDefault();const topic=clean($('idea').value);if(!topic)return;
+ button.disabled=true;button.textContent='La IA está creando…';status.textContent='Conectando con los motores de IA…';
  try{
- button.disabled=true;button.textContent='Creando…';status.textContent='Preparando tu contenido…';
- const data=make(topic,$('kind').value,$('duration').value);
- render(data);status.textContent='Tu borrador está listo.';
- result.scrollIntoView({behavior:'smooth',block:'start'});
- }catch(err){console.error(err);status.textContent='No se pudo crear el contenido. Actualiza la página e inténtalo otra vez.';}
- finally{button.disabled=false;button.textContent='✦ Crear contenido';}
+ const provider=$('provider').value;localStorage.setItem('cc_worker_url',$('api-url').value.trim());localStorage.setItem('cc_access_token',$('access-token').value);localStorage.setItem('cc_provider',provider);
+ const data=await request('/generate',{method:'POST',body:JSON.stringify({topic,format:$('kind').value,duration:$('duration').value,provider})});
+ render(data.content,data.provider,$('kind').value,$('duration').value);status.textContent='Contenido original creado con '+data.provider+'.';result.scrollIntoView({behavior:'smooth',block:'start'});
+ }catch(err){console.error(err);status.textContent=err.message||'No se pudo generar. Revisa tu conexión.';}
+ finally{button.disabled=false;button.textContent='✦ Crear contenido con IA';}
 });
 $('copy').addEventListener('click',async()=>{if(!latest)return;try{await navigator.clipboard.writeText(latest);status.textContent='Contenido copiado.';}catch(e){status.textContent='Tu navegador bloqueó copiar. Usa Descargar guion.';}});
 $('download').addEventListener('click',()=>{if(!latest)return;const blob=new Blob([latest],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='creatorcontent-guion.txt';document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);status.textContent='Guion descargado.';});
