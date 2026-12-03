@@ -15,9 +15,9 @@ const templates={
  motivation:[['Reflexión','A veces una idea puede cambiar la forma en que vemos {topic}.','Abre con una escena reflexiva.'],['Mensaje','No necesitas tener todo resuelto para dar el primer paso. Avanza y aprende.','Muestra el mensaje central.'],['Inspiración','Cada pequeño avance cuenta. Mantén tu propósito y sigue construyendo.','Acompaña con imágenes de progreso.'],['Cierre','Guarda este mensaje y compártelo con alguien que lo necesite.','Cierra con una frase memorable.']],
  podcast:[['Introducción','Bienvenidos. Hoy vamos a conversar sobre {topic}. Gracias por acompañarnos.','Título del episodio.'],['Contexto','Para comenzar, pongamos el tema en contexto y expliquemos su importancia.','Desarrolla el primer punto.'],['Conversación','Analicemos ejemplos, experiencias y preguntas que ayuden a profundizar.','Desarrolla los puntos secundarios.'],['Conclusión','Estas son las ideas que vale la pena recordar. Gracias por escuchar.','Resumen y despedida.']]
 };
-function makeScenes(topic,type,duration,cast){
+function makeScenes(topic,type,duration){
  let rows=templates[type]||templates.video;if(Number(duration)<=60)rows=rows.slice(0,3);
- return rows.map((r,i)=>({title:r[0],narration:(cast?['Nubi: ','Tita: ','Pipo: '][i%3]:'')+r[1].replaceAll('{topic}',topic),visual:r[2],seconds:Math.max(4,Math.round(Number(duration)/rows.length))}));
+ return rows.map((r,i)=>({title:r[0],narration:r[1].replaceAll('{topic}',topic),visual:r[2],seconds:Math.max(4,Math.round(Number(duration)/rows.length))}));
 }
 function caption(c){return c.title+'\n\n'+c.idea+'\n\n¿Qué opinas? Te leo en los comentarios.\n\n#CreatorContent #Contenido #'+c.type;}
 function script(){
@@ -37,7 +37,7 @@ function render(){
 }
 form.addEventListener('submit',e=>{e.preventDefault();const idea=$('idea').value.trim();if(!idea)return;
  const type=$('content-type').value,duration=$('duration').value;
- current={idea,title:idea.replace(/^./,x=>x.toUpperCase()),type,typeLabel:types[type],duration,platform:$('platform').value,audience:$('audience').value,tone:tones[$('tone').value],scenes:makeScenes(idea,type,duration,$('use-characters').checked)};
+ current={idea,title:idea.replace(/^./,x=>x.toUpperCase()),type,typeLabel:types[type],duration,platform:$('platform').value,audience:$('audience').value,tone:tones[$('tone').value],scenes:makeScenes(idea,type,duration)};
  render();empty.hidden=true;result.hidden=false;actions.hidden=false;videoWorkspace.hidden=true;$('output-subtitle').textContent='Tu contenido está listo. Puedes escucharlo, descargarlo o crear un video sencillo.';
  $('library').scrollIntoView({behavior:'smooth',block:'start'});});
 function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1800);}
