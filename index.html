@@ -20,13 +20,13 @@
 <div><label for="duration">Duración</label><select id="duration"><option value="30">30 segundos</option><option value="60" selected>1 minuto</option><option value="180">3 minutos</option><option value="300">5 minutos</option></select></div>
 </div>
 <button class="primary" id="create" type="submit">✦ Crear contenido con IA</button>
-<p class="hint">Usa los motores IA conectados. Si uno alcanza su límite, el modo automático intenta el siguiente.</p>
+<p class="hint">Una sola IA alojada en Cloudflare. No necesitas claves de Groq ni Gemini.</p>
 <div class="status" id="status" role="status" aria-live="polite"></div>
 <details class="setup">
 <summary>Configuración de conexión IA</summary>
 <div class="setup-grid">
 <div class="wide"><label for="api-url">Dirección del motor (Cloudflare Worker)</label><input id="api-url" type="url" placeholder="https://creatorcontent-ai.tu-cuenta.workers.dev"></div>
-<div><label for="provider">Motor preferido</label><select id="provider"><option value="auto">Automático (los tres)</option><option value="cloudflare">Cloudflare Workers AI</option><option value="groq">Groq</option><option value="gemini">Google Gemini</option></select></div>
+
 <div><label for="access-token">Código de acceso privado</label><input id="access-token" type="password" autocomplete="off" placeholder="Tu código privado"></div>
 </div>
 <p class="provider-note">La dirección y el código se guardan solo en este navegador. Las claves secretas de los proveedores nunca deben pegarse aquí ni publicarse en GitHub.</p>
@@ -56,7 +56,7 @@ async function request(path,options={}){const {base,token}=config();const respon
 $('api-url').addEventListener('change',()=>localStorage.setItem('cc_worker_url',$('api-url').value.trim()));
 $('provider').addEventListener('change',()=>localStorage.setItem('cc_provider',$('provider').value));
 $('access-token').addEventListener('change',()=>localStorage.setItem('cc_access_token',$('access-token').value));
-$('test-connection').addEventListener('click',async()=>{const s=$('connection-status');s.textContent='Comprobando…';try{const d=await request('/health',{method:'GET'});s.textContent='Conectado. Cloudflare: '+(d.providers.cloudflare?'listo':'no')+' · Groq: '+(d.providers.groq?'listo':'sin clave')+' · Gemini: '+(d.providers.gemini?'listo':'sin clave');}catch(e){s.textContent=e.message;}});
+$('test-connection').addEventListener('click',async()=>{const s=$('connection-status');s.textContent='Comprobando…';try{const d=await request('/health',{method:'GET'});s.textContent=d.ok&&d.ai?'Servidor conectado. IA lista: '+d.model:'Servidor conectado, pero la IA no está habilitada.';}catch(e){s.textContent=e.message;}});
 function render(data,provider,kind,duration){
  $('result-title').textContent=data.title;
  $('meta').textContent=kind+' · '+duration+' segundos · Motor: '+provider;
@@ -76,11 +76,11 @@ function render(data,provider,kind,duration){
 }
 form.addEventListener('submit',async e=>{
  e.preventDefault();const topic=clean($('idea').value);if(!topic)return;
- button.disabled=true;button.textContent='La IA está creando…';status.textContent='Conectando con los motores de IA…';
+ button.disabled=true;button.textContent='La IA está creando…';status.textContent='Conectando con CreatorContent AI…';
  try{
- const provider=$('provider').value;localStorage.setItem('cc_worker_url',$('api-url').value.trim());localStorage.setItem('cc_access_token',$('access-token').value);localStorage.setItem('cc_provider',provider);
- const data=await request('/generate',{method:'POST',body:JSON.stringify({topic,format:$('kind').value,duration:$('duration').value,provider})});
- render(data.content,data.provider,$('kind').value,$('duration').value);status.textContent='Contenido original creado con '+data.provider+'.';result.scrollIntoView({behavior:'smooth',block:'start'});
+ localStorage.setItem('cc_worker_url',$('api-url').value.trim());localStorage.setItem('cc_access_token',$('access-token').value);
+ const data=await request('/generate',{method:'POST',body:JSON.stringify({topic,format:$('kind').value,duration:$('duration').value})});
+ render(data.content,'CreatorContent AI',$('kind').value,$('duration').value);status.textContent='Contenido original creado por CreatorContent AI.';result.scrollIntoView({behavior:'smooth',block:'start'});
  }catch(err){console.error(err);status.textContent=err.message||'No se pudo generar. Revisa tu conexión.';}
  finally{button.disabled=false;button.textContent='✦ Crear contenido con IA';}
 });
