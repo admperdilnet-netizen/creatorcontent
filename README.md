@@ -1,45 +1,34 @@
 # CreatorContent
 
-Estudio web para crear contenido original con IA: guiones completos, escenas, narración, ideas visuales, texto en pantalla, descripciones y hashtags.
+Aplicación web para crear contenido original en español: guiones completos, escenas, narración, ideas visuales, texto en pantalla, descripciones y hashtags.
 
-## Motores integrados
+## Una sola IA: CreatorContent AI
 
-- **Cloudflare Workers AI**: modelo `@cf/openai/gpt-oss-20b`, usando la asignación gratuita diaria de Workers AI.
-- **Groq**: modelo `openai/gpt-oss-120b`, sujeto a los límites gratuitos vigentes de la cuenta.
-- **Google Gemini**: modelo `gemini-2.5-flash`, sujeto al nivel gratuito y a sus límites de AI Studio.
+CreatorContent AI es el backend propio del proyecto, alojado como Cloudflare Worker y conectado al modelo abierto `@cf/openai/gpt-oss-20b` mediante Workers AI. No necesita claves de Groq, Gemini ni otros proveedores.
 
-El modo Automático intenta Cloudflare, luego Groq y finalmente Gemini. También se puede seleccionar un proveedor manualmente.
+## Archivos
 
-## Arquitectura
+- `index.html`: aplicación publicada en GitHub Pages.
+- `worker.js`: servidor API de CreatorContent AI.
+- `wrangler.toml`: configuración del binding de Workers AI.
 
-- `index.html`: aplicación estática publicada en GitHub Pages.
-- `worker.js`: API backend desplegable como Cloudflare Worker.
-- `wrangler.toml`: binding de Workers AI.
-- Las claves de Groq y Gemini y el código de acceso se guardan como secretos del Worker; nunca en el repositorio ni en el navegador.
-- La URL del Worker y el código privado se introducen en Configuración de conexión IA y se guardan en el navegador del usuario.
+## Activación (una sola vez)
 
-## Configuración del backend
+1. Crea una cuenta gratuita en Cloudflare.
+2. Abre Workers & Pages y crea un Worker llamado `creatorcontent-ai`.
+3. Pega el contenido de `worker.js` y conecta Workers AI con el binding llamado `AI` (también puedes desplegar desde Wrangler usando `wrangler.toml`).
+4. En Settings → Variables and Secrets, crea solo el secreto `APP_ACCESS_TOKEN` con una contraseña larga y aleatoria.
+5. Despliega el Worker.
+6. En CreatorContent, abre Configuración de conexión IA y pega la URL del Worker y esa contraseña. Pulsa Probar conexión.
 
-1. En Cloudflare, abre Workers & Pages y crea un Worker llamado `creatorcontent-ai`.
-2. Publica el contenido de `worker.js` y conecta el binding de Workers AI con el nombre `AI` (o despliega con Wrangler desde esta carpeta).
-3. En Settings → Variables and Secrets, crea estos secretos:
-   - `APP_ACCESS_TOKEN`: una contraseña larga y aleatoria que solo tú conocerás.
-   - `GROQ_API_KEY`: clave de Groq.
-   - `GEMINI_API_KEY`: clave de Google AI Studio.
-4. Despliega el Worker.
-5. En CreatorContent, abre Configuración de conexión IA, pega la URL `https://NOMBRE-DEL-WORKER.SUBDOMINIO.workers.dev` y el mismo `APP_ACCESS_TOKEN`. Pulsa Probar conexión.
+No introduzcas claves de modelos en GitHub ni en el navegador.
 
-Groq y Gemini son opcionales técnicamente; para activar los tres, añade las dos claves. No pegues ninguna clave en GitHub ni en el campo de código privado.
+## Cuota y límites
 
-## Límites y privacidad
+Workers AI incluye 10.000 Neurons diarios gratuitos. La cuota se comparte entre las solicitudes del modelo y se reinicia diariamente a las 00:00 UTC. Al agotarse, las generaciones se detienen hasta el siguiente reinicio en el plan gratuito; no se activa ningún cobro automático por uso superior al límite del plan gratuito. El consumo real depende del modelo y de la longitud de cada solicitud. No es uso ilimitado.
 
-- Los niveles gratuitos tienen cuotas, límites de velocidad y disponibilidad que pueden cambiar. No existe garantía de uso ilimitado.
-- Cloudflare Workers AI incluye una cuota gratuita diaria; al agotarse, el Worker intentará Groq y después Gemini.
-- Gemini Free indica que el contenido puede utilizarse para mejorar productos de Google. No envíes información sensible por ese proveedor.
-- El Worker restringe las solicitudes de navegador al dominio oficial de GitHub Pages y exige un código privado adicional.
-- El modo Automático usa el primer motor que responda correctamente; no envía cada solicitud a los tres a la vez.
-- Estos motores generan texto. No generan por sí solos un video cinematográfico completo. La creación de video con modelos generativos requiere un servicio adicional o GPU y no está incluida en esta integración.
+Fuente oficial: https://developers.cloudflare.com/workers-ai/platform/pricing/
 
-## Publicación
+## Alcance actual
 
-GitHub Pages publica solo el frontend. El Worker se despliega por separado en Cloudflare. Proyecto independiente: CreatorContent.
+CreatorContent AI genera texto: guiones, escenas, narraciones, descripciones y etiquetas. No genera por sí sola archivos de video cinematográfico. La creación de video generativo requiere un motor y recursos de cómputo adicionales.
