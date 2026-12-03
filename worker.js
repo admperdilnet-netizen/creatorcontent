@@ -85,7 +85,7 @@ async function runGroq(env, messages) {
 async function runGemini(env, messages) {
   if (!env.GEMINI_API_KEY) throw new Error("Falta configurar GEMINI_API_KEY.");
   const prompt = messages.map(m => (m.role === "system" ? "INSTRUCCIONES:\n" : "SOLICITUD:\n") + m.content).join("\n\n");
-  const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", {
+  const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent", {
     method: "POST",
     headers: { "x-goog-api-key": env.GEMINI_API_KEY, "Content-Type": "application/json" },
     body: JSON.stringify({
