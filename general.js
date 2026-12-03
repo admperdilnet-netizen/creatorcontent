@@ -29,7 +29,7 @@ function render(){
  result.append(el('p','episode-intro',current.typeLabel+' · '+current.platform+' · '+current.duration+' segundos · Público: '+current.audience+' · '+current.tone));
  const list=el('div','scene-list');
  current.scenes.forEach((s,i)=>{const card=el('article','scene-card'),num=el('div','scene-number',String(i+1).padStart(2,'0')),body=document.createElement('div');
- body.append(el('div','stage','ESCENA '+(i+1)+' · '+s.seconds+' SEGUNDOS),el('h3','',s.title));
+ body.append(el('div','stage','ESCENA '+(i+1)+' · '+s.seconds+' SEGUNDOS'),el('h3','',s.title));
  const p=el('p',''),b=el('b','Narración: ');b.textContent='Narración: ';p.append(b,document.createTextNode(s.narration));
  const v=el('p','visual-note'),vb=el('b','','Idea visual: ');vb.textContent='Idea visual: ';v.append(vb,document.createTextNode(s.visual));
  body.append(p,v);card.append(num,body);list.append(card);});
