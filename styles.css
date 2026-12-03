@@ -6,3 +6,15 @@
 @media(max-width:380px){.nav-item{padding:8px}.brand{font-size:14px}.banner-art{opacity:.55}.field-row{grid-template-columns:1fr}.welcome-banner{min-height:205px}}
 [hidden]{display:none!important}
 .video-workspace{margin-top:20px;padding-top:18px;border-top:1px solid #eeeef5}.video-heading{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:12px;margin-bottom:12px}.video-heading span,.video-note{font-size:10px;color:#9296a8}.video-workspace canvas,.video-workspace video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#17152f;border-radius:13px}.video-note{line-height:1.5;margin:10px 0 0}.video-workspace video{margin-top:10px}@media(max-width:620px){.video-heading{align-items:flex-start;flex-direction:column}.output-actions .secondary-button{flex:1}}
+
+/* CreatorContent: general studio */
+.general-banner{background:linear-gradient(110deg,#202b49,#365f91 58%,#6c65b9)}
+.general-art{display:flex;align-items:center;justify-content:center;gap:12px}
+.float-card{position:absolute;padding:16px 20px;border:1px solid #ffffff55;border-radius:14px;background:#ffffff20;backdrop-filter:blur(8px);font:700 14px Manrope,sans-serif;color:#fff;box-shadow:0 12px 30px #11162d33}
+.fc1{right:38%;top:42px;transform:rotate(-8deg)}.fc2{right:5%;top:82px;transform:rotate(7deg)}.fc3{right:26%;bottom:28px;transform:rotate(-3deg)}.big-spark{font-size:100px;color:#ffe39a;opacity:.9;text-shadow:0 10px 30px #11162d55}
+.feature-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f0f0f5}
+.feature-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:#f1efff;font-size:21px}
+.feature-row b,.feature-row small{display:block}.feature-row b{font-size:11px}.feature-row small{font-size:10px;color:#9296a8;margin-top:4px}
+.check-option{display:flex;align-items:center;gap:9px;margin:3px 0 15px;font-size:11px;color:#656a80;cursor:pointer}.check-option input{accent-color:#7665e8;width:15px;height:15px}
+.visual-note{color:#777d91!important}.visual-note b{color:#6156b0}
+@media(max-width:620px){.general-art{opacity:.45}.float-card{padding:10px 12px;font-size:10px}.big-spark{font-size:70px}}
