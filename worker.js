@@ -64,40 +64,6 @@ async function runCloudflare(env, messages) {
   return result.response || result.output_text || "";
 }
 
-async function runGroq(env, messages) {
-  if (!env.GROQ_API_KEY) throw new Error("Falta configurar GROQ_API_KEY.");
-  const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-    method: "POST",
-    headers: { "Authorization": "Bearer " + env.GROQ_API_KEY, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      model: "openai/gpt-oss-120b",
-      messages,
-      temperature: 0.75,
-      max_completion_tokens: 2600,
-      response_format: { type: "json_object" }
-    })
-  });
-  const data = await response.json();
-  if (!response.ok) throw new Error(data.error?.message || "Groq respondió con error " + response.status);
-  return data.choices?.[0]?.message?.content || "";
-}
-
-async function runGemini(env, messages) {
-  if (!env.GEMINI_API_KEY) throw new Error("Falta configurar GEMINI_API_KEY.");
-  const prompt = messages.map(m => (m.role === "system" ? "INSTRUCCIONES:\n" : "SOLICITUD:\n") + m.content).join("\n\n");
-  const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent", {
-    method: "POST",
-    headers: { "x-goog-api-key": env.GEMINI_API_KEY, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      contents: [{ role: "user", parts: [{ text: prompt }] }],
-      generationConfig: { temperature: 0.75, maxOutputTokens: 2600, responseMimeType: "application/json" }
-    })
-  });
-  const data = await response.json();
-  if (!response.ok) throw new Error(data.error?.message || "Gemini respondió con error " + response.status);
-  return data.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("") || "";
-}
-
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin");
@@ -111,34 +77,25 @@ export default {
       return reply({ ok: true, ai: Boolean(env.AI), model: "@cf/openai/gpt-oss-20b" });
     }
     if (request.method !== "POST" || url.pathname !== "/generate") return reply({ error: "Ruta no encontrada." }, 404);
-    if (!env.APP_ACCESS_TOKEN) return reply({ error: "El administrador aún no ha configurado el acceso seguro del Worker." }, 503);
-    const authorization = request.headers.get("Authorization") || "";
-    if (authorization !== "Bearer " + env.APP_ACCESS_TOKEN) return reply({ error: "Código de acceso incorrecto." }, 401);
-
+    if (!env.APP_ACCESS_TOKEN) return reply({ error: "Falta configurar el código privado de acceso en Cloudflare." }, 503);
+    if ((request.headers.get("Authorization") || "") !== "Bearer " + env.APP_ACCESS_TOKEN) {
+      return reply({ error: "Código de acceso incorrecto." }, 401);
+    }
     let body;
     try { body = await request.json(); } catch { return reply({ error: "Solicitud JSON inválida." }, 400); }
     const topic = String(body.topic || "").trim();
     const format = String(body.format || "video").slice(0, 80);
     const duration = Math.min(600, Math.max(15, Number(body.duration) || 60));
-    const requested = String(body.provider || "auto").toLowerCase();
     if (!topic || topic.length > 3000) return reply({ error: "Escribe una idea de entre 1 y 3000 caracteres." }, 400);
-    const messages = makePrompt(topic, format, duration);
-    const providers = requested === "auto" ? ["cloudflare", "groq", "gemini"] : [requested];
-    const runners = { cloudflare: runCloudflare, groq: runGroq, gemini: runGemini };
-    const errors = [];
-    for (const name of providers) {
-      if (!runners[name]) return reply({ error: "Motor no reconocido." }, 400);
-      try {
-        const raw = await runners[name](env, messages);
-        const content = validateContent(extractJson(raw));
-        return reply({ ok: true, provider: name, content });
-      } catch (error) {
-        errors.push(name + ": " + String(error.message || error).slice(0, 220));
-      }
+    try {
+      const raw = await runCloudflare(env, makePrompt(topic, format, duration));
+      const content = validateContent(extractJson(raw));
+      return reply({ ok: true, provider: "CreatorContent AI", content });
+    } catch (error) {
+      return reply({
+        error: "CreatorContent AI no pudo generar el contenido. Puede haberse agotado la cuota gratuita o existir un problema temporal.",
+        details: [String(error.message || error).slice(0, 220)]
+      }, 503);
     }
-    return reply({
-      error: "Ningún motor pudo generar el contenido. Revisa las claves, límites gratuitos y configuración.",
-      details: errors
-    }, 503);
   }
 };
